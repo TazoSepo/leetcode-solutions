@@ -10,21 +10,15 @@ class ListNode {
 function reverseList(head: ListNode | null): ListNode | null {
   if (!head || !head.next) return head;
 
-  let it = head;
-  let vals = [];
+  let prev = null,
+    curr = head;
 
-  while (it) {
-    vals.push(it.val);
-    it = it.next;
+  while (curr) {
+    let next = curr.next;
+    curr.next = prev;
+    prev = curr;
+    curr = next;
   }
 
-  it = head;
-
-  while (it) {
-    let value = vals.pop();
-    it.val = value;
-    it = it.next;
-  }
-
-  return head;
+  return prev;
 }
