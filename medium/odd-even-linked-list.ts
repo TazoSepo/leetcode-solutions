@@ -16,11 +16,9 @@ function oddEvenList(head: ListNode | null): ListNode | null {
   }
 
   let insert = head;
-  let size = 1;
 
   while (insert.next) {
     insert = insert.next;
-    size++;
   }
 
   let read = head;
