@@ -8,36 +8,19 @@ class ListNode {
 }
 
 function oddEvenList(head: ListNode | null): ListNode | null {
-  if (!head) {
-    return null;
-  }
-  if (!head.next) {
-    return head;
-  }
+  if (!head || !head.next) return head;
 
-  let insert = head;
+  let odd = head,
+    even = head.next;
+  let evenHead = even;
 
-  while (insert.next) {
-    insert = insert.next;
-  }
-
-  let read = head;
-
-  insert.next = read.next;
-  read.next = read.next?.next;
-  insert = insert.next;
-  insert.next = null;
-  read = read.next;
-
-  let stopNode = insert;
-
-  while (read !== stopNode && read.next !== stopNode) {
-    insert.next = read.next;
-    read.next = read.next?.next;
-    insert = insert.next;
-    insert.next = null;
-    read = read.next;
+  while (!even && !even.next) {
+    odd.next = even.next;
+    odd = odd.next;
+    even.next = even.next.next;
+    even = even.next;
   }
 
+  odd.next = evenHead;
   return head;
 }
