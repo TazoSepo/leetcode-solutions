@@ -5,6 +5,32 @@ class BinarySearchTree {
     node ? (this.root = node) : (this.root = null);
   }
 
+  dfs() {
+    let q = [];
+    let visited = [];
+
+    if (!this.root) {
+      return [];
+    }
+
+    q.push(this.root);
+
+    while (q.length) {
+      let current = q.shift();
+
+      if (!current) {
+        return null;
+      }
+
+      visited.push(current.val);
+
+      if (current.left) q.push(current.left);
+      if (current.right) q.push(current.right);
+    }
+
+    return visited;
+  }
+
   insert(value: any) {
     let node = new TreeNode(value);
 
@@ -52,5 +78,7 @@ let bst = new BinarySearchTree();
 bst.insert(8);
 bst.insert(4);
 bst.insert(10);
+
+console.log(bst.dfs());
 
 console.log(bst);
